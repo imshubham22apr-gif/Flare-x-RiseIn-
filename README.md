@@ -1,3 +1,12 @@
+#  Contract address
+0xEbf15a0Ce30A2e9247401683631B0ceb80C040be
+
+
+https://coston2-explorer.flare.network/address/0xEbf15a0Ce30A2e9247401683631B0ceb80C040be
+<img width="1919" height="945" alt="image" src="https://github.com/user-attachments/assets/e02130d8-95f6-4d80-bd19-7136ef4a104e" />
+
+
+
 # 🏛️ Decentralized Inheritance Vault
 
 > A secure, trustless mechanism for digital asset inheritance on the Ethereum Virtual Machine (EVM).
