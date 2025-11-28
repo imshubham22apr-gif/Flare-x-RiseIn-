@@ -1,46 +1,104 @@
-# ⚡️ Flare FAssets Settings Reader
+# 🏛️ Decentralized Inheritance Vault
 
-A simple, beginner-friendly Solidity smart contract designed to interact with the **Flare Network**. This contract demonstrates how to fetch live operational parameters (settings) for **FAssets** (specifically FXRP) directly from the blockchain.
+> A secure, trustless mechanism for digital asset inheritance on the Ethereum Virtual Machine (EVM).
 
-![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.25-363636?style=for-the-badge&logo=solidity)
-![Network](https://img.shields.io/badge/Network-Flare_Coston2-E2215A?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.0-363636?logo=solidity)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Wagmi](https://img.shields.io/badge/Wagmi-2.x-grey)
 
-## 📖 Project Description
+## 📖 Overview
 
-The **FAssets** system on the Flare Network allows tokens from other blockchains (like XRP, BTC, or DOGE) to be used in smart contracts. This system has specific rules and settings that determine how assets are handled.
+The **Decentralized Inheritance Vault** solves the critical issue of digital asset succession. Traditional wills are slow, expensive, and rely on human intermediaries. This project utilizes Smart Contracts to allow users to create "Digital Wills" that automatically lock funds and allow designated beneficiaries to claim them based on pre-defined logic.
 
-This project is a **"Reader Contract"**. It doesn't move money or change data; instead, it acts like a pair of binoculars. It looks up the official Flare Contract Registry, finds the manager for FXRP, and reads the current rules regarding "Lot Sizes" and "Decimals."
+This repository contains the **Next.js Frontend integration** interacting with a deployed Solidity smart contract.
 
-It is perfect for beginners learning how to:
-1.  Interact with existing protocols (Inter-contract communication).
-2.  Read data from the Flare Network's official contracts.
-3.  Understand FAsset operational parameters.
+## ✨ Key Features
 
----
-
-## 🛠 What it does
-
-When you call the `getLotSize()` function, the contract performs a 3-step lookup chain automatically:
-
-1.  **Connects to the Registry:** It contacts the `ContractRegistry` to find the current address of the Asset Manager.
-2.  **Locates the Manager:** It specifically looks for the `AssetManagerFXRP` (The manager handling XRP on Flare).
-3.  **Fetches Data:** It retrieves two specific settings:
-    * **`lotSizeAMG`**: The minimum bundle size required to mint or redeem the asset.
-    * **`assetDecimals`**: The mathematical precision used for the asset (similar to how cents are the decimals of a dollar).
+- **Trustless Creation:** Users can deposit ETH and designate a beneficiary wallet address instantly.
+- **Immutable Record:** Once a will is created on-chain, the logic cannot be altered by third parties.
+- **Direct Claiming:** Beneficiaries can claim their inheritance directly through the dApp without requiring legal approval.
+- **Real-time Analytics:** View total contract value (TVL) and personal will statistics.
 
 ---
 
-## ✨ Features
+## 🛠 Technical Architecture
 
-* **Zero-Config Deployment:** No input arguments are needed to deploy the contract.
-* **Live Data:** Fetches real-time configuration from the Flare Coston2 testnet.
-* **Gas Efficient:** Uses `view` functions, meaning reading the data is free after deployment (if called externally).
-* **Inter-Contract Communication:** Demonstrates how to import and use Interfaces (`IAssetManager`) to talk to other contracts.
+### Smart Contract Integration
+
+The application interacts with a deployed contract at `0xEbf15a0Ce30A2e9247401683631B0ceb80C040be`.
+
+**Core Functions:**
+
+1.  `createWill(address _recipient)`: Accepts ETH (`msg.value`) and maps it to the recipient.
+2.  `claimWill(address _owner, uint256 _index)`: Allows the beneficiary to unlock funds.
+3.  `getContractBalance()`: Monitors the vault's solvency.
+
+### Frontend Stack
+
+- **Framework:** Next.js (App Router)
+- **Blockchain Hooks:** `wagmi` (React Hooks for Ethereum)
+- **Utilities:** `viem` (TypeScript Interface for Ethereum)
+- **Styling:** Tailwind CSS
 
 ---
 
-## 🚀 Smart Contract Code
+## 🚀 Getting Started
 
-```solidity
-//paste your code
+### Prerequisites
+
+- Node.js (v18+)
+- A Web3 Wallet (Metamask, Rainbow, etc.)
+
+### Installation
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone [https://github.com/your-username/inheritance-vault.git](https://github.com/your-username/inheritance-vault.git)
+    cd inheritance-vault
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Configure Environment:**
+    Ensure your `wagmi` config is set up for the chain where the contract is deployed.
+
+4.  **Run Development Server:**
+    ```bash
+    npm run dev
+    ```
+
+---
+
+## 📱 Usage Guide
+
+### 1. Connecting
+
+Click the wallet connect button (handled by your Web3Provider) to authenticate. The interface is gated and will not show data until a wallet is connected.
+
+### 2. Creating a Will (Depositor)
+
+1.  Navigate to the **Create New Will** section.
+2.  Enter the **Beneficiary Address** (Who gets the funds?).
+3.  Enter the **Amount** in ETH.
+4.  Confirm the transaction in your wallet. The funds are now locked in the smart contract.
+
+### 3. Claiming Funds (Beneficiary)
+
+1.  Navigate to the **Claim Inheritance** section.
+2.  Enter the **Estate Owner Address** (The address of the person who left you the money).
+3.  Enter the **Will Index** (Usually `0` if it is their first will).
+4.  Click **Execute Claim**. The smart contract verifies your address matches the designated recipient and transfers funds.
+
+---
+
+## ⚠️ Disclaimer
+
+This project is for educational and demonstration purposes. Please audit all smart contracts and frontend code before using real assets on mainnet. The authors are not responsible for funds lost due to improper usage or contract vulnerabilities.
